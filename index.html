@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE — Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+<!-- ══════════════════ FORM LOGIN ══════════════════ -->
+<div class="ig-wrap" id="formPage">
+    <div class="ig-card">
+        <div class="card-top-accent"></div>
+        <div class="ig-logo-wrap">
+            <div class="ig-logo">LUXE</div>
+            <div class="ig-logo-line"></div>
+            <p class="ig-sub">Fashion Store</p>
+        </div>
+ 
+        <div class="form-group">
+            <label>ID User</label>
+            <input class="ig-input readonly-input" type="text" id="id_user" readonly>
+        </div>
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input class="ig-input" type="text" id="nama" placeholder="Nama kamu...">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input class="ig-input" type="email" id="email" placeholder="email@kamu.com">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input class="ig-input" type="password" id="password" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+            <label>Tanggal & Waktu</label>
+            <input class="ig-input readonly-input" type="text" id="tanggal" readonly>
+        </div>
+ 
+        <p id="pesanUI"></p>
+        <button class="ig-btn" onclick="loginUser()">Masuk</button>
+ 
+        <div class="ig-divider"><span>✦</span></div>
+        <p class="ig-tagline">Temukan koleksi terbaik untuk kamu</p>
+    </div>
+    <div class="ig-footer">Fashion Store &copy; 2026</div>
+</div>
+ 
+<!-- ══════════════════ LANDING PAGE ══════════════════ -->
+<div class="lp-wrap hidden" id="landingPage">
+ 
+    <!-- TOP NAV -->
+    <nav class="lp-nav">
+        <div class="nav-inner">
+            <div class="nav-logo">LUXE<span>Fashion</span></div>
+            <div class="nav-user" id="navUser"></div>
+            <div class="nav-actions">
+    <button class="nav-cart"
+id="cartCount"
+onclick="lihatKeranjang()">
+🛒 <b>0</b>
+</button>
+
+    <button class="nav-logout" onclick="logout()">Keluar</button>
+</div>
+        </div>
+    </nav>
+ 
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">✦ Koleksi Terbaru 2026</span>
+            <h1 class="hero-title">Style yang<br><em>Berbicara</em><br>untuk Kamu</h1>
+            <p class="hero-sub">Pilih koleksi premium kami & order langsung via WhatsApp</p>
+            <button class="hero-cta" onclick="scrollToProducts()">Belanja Sekarang ↓</button>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-badge-float">🔥 Promo Hari Ini</div>
+            <div class="hero-stats">
+                <div class="stat"><b>30+</b><span>Produk</span></div>
+                <div class="stat-div"></div>
+                <div class="stat"><b>98%</b><span>Puas</span></div>
+                <div class="stat-div"></div>
+                <div class="stat"><b>24 jam</b><span>Respon</span></div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- KATEGORI CHIPS -->
+    <section class="kategori-wrap">
+        <div class="kategori-inner">
+            <button class="chip active" onclick="filterKategori('semua', this)">Semua</button>
+            <button class="chip" onclick="filterKategori('wanita', this)">👗 Wanita</button>
+            <button class="chip" onclick="filterKategori('pria', this)">👔 Pria</button>
+            <button class="chip" onclick="filterKategori('aksesoris', this)">💍 Aksesoris</button>
+        </div>
+    </section>
+ 
+    <!-- FLASH SALE BANNER -->
+    <div class="flash-banner">
+        <span>⚡ FLASH SALE</span>
+        <span>Diskon hingga <b>50%</b> untuk produk pilihan!</span>
+        <span class="flash-timer" id="flashTimer">03:00:00</span>
+    </div>
+ 
+	<div class="search-premium">
+    
+    <div class="search-icon">
+        🔍
+    </div>
+
+    <input
+        type="text"
+        id="searchProduk"
+        placeholder="Cari dress, blazer, hoodie, tas..."
+        onkeyup="cariProduk()">
+
+    
+
+</div>
+    <!-- PRODUCT GRID -->
+    <section class="product-section" id="productSection">
+        <div class="section-head">
+            <h2>Produk Unggulan</h2>
+            <span>Terpopuler bulan ini</span>
+        </div>
+ 
+        <div class="product-grid" id="productGrid">
+ 
+            <!-- Produk 1 -->
+            <div class="pcard" data-kategori="wanita">
+                <div class="pcard-img">
+                    <img src="https://i.pinimg.com/736x/1b/18/51/1b1851aae3e7b69dc574438b6289948d.jpg" alt="Dress Elegant Premium">
+                    <div class="pcard-badge sale">-30%</div>
+                    <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+                </div>
+                <div class="pcard-info">
+                    <p class="pcard-toko">LUXE Official</p>
+                    <h4>Dress Elegant Premium</h4>
+                    <div class="pcard-rating">★★★★★ <span>(248)</span></div>
+                    <div class="pcard-price">
+                        <span class="price-ori">Rp 450.000</span>
+                        <span class="price-disc">Rp 315.000</span>
+                    </div>
+					<div class="pcard-sold">1.2rb terjual</div>
+
+					<button class="pcard-cart"
+					onclick="tambahKeranjang('Dress Elegant Premium', 315000)">
+						<span>🛒</span> Tambah Keranjang
+					</button>
+
+					<button class="pcard-wa"
+					onclick="klikWA('Dress Elegant Premium', 'BTN-001')">
+						<span>💬</span> Beli via WhatsApp
+					</button>
+                </div>
+            </div>
+ 
+            <!-- Produk 2 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/20/d8/a3/20d8a32d44850f1bc5fcd51fdd86c759.jpg" alt="Kemeja Casual">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Kemeja Casual</h4>
+        <div class="pcard-rating">★★★★☆ <span>(512)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 189.000</span>
+        </div>
+        <div class="pcard-sold">3.4rb terjual</div>
+
+        <button class="pcard-cart"
+        onclick="tambahKeranjang('Kemeja Casual', 189000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa"
+        onclick="klikWA('Kemeja Casual', 'BTN-002')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+ 
+            <!-- Produk 3 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/75/92/b6/7592b6080e4d30c30b56850ed62b1664.jpg" alt="Blazer Wanita Modern">
+        <div class="pcard-badge best">Bestseller</div>
+        <div class="pcard-badge new">Baru</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Blazer Wanita Modern</h4>
+        <div class="pcard-rating">★★★★★ <span>(89)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 520.000</span>
+            <span class="price-disc">Rp 399.000</span>
+        </div>
+        <div class="pcard-sold">680 terjual</div>
+
+        <button class="pcard-cart"
+        onclick="tambahKeranjang('Blazer Wanita Modern', 399000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa"
+        onclick="klikWA('Blazer Wanita Modern', 'BTN-003')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+ 
+            <!-- Produk 4 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/05/4b/fc/054bfc1e6946487c57125fa968af0330.jpg" alt="Tas Selempang Kulit">
+        <div class="pcard-badge sale">-20%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Tas Selempang Kulit</h4>
+        <div class="pcard-rating">★★★★☆ <span>(340)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 350.000</span>
+            <span class="price-disc">Rp 280.000</span>
+        </div>
+        <div class="pcard-sold">2.1rb terjual</div>
+
+        <button class="pcard-cart"
+        onclick="tambahKeranjang('Tas Selempang Kulit', 280000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa"
+        onclick="klikWA('Tas Selempang Kulit', 'BTN-004')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+ 
+            <!-- Produk 5 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/cb/66/a2/cb66a255d7d44a7b2fa28f39c7ef05be.jpg" alt="Celana Chino Premium">
+        <div class="pcard-badge best">Top Rated</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Celana Chino Premium</h4>
+        <div class="pcard-rating">★★★★★ <span>(721)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 245.000</span>
+        </div>
+        <div class="pcard-sold">4.8rb terjual</div>
+
+        <button class="pcard-cart"
+        onclick="tambahKeranjang('Celana Chino Premium', 245000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa"
+        onclick="klikWA('Celana Chino Premium', 'BTN-005')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+ 
+            <!-- Produk 6 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/db/f0/03/dbf0032a87e3e9c65e65205a653d941d.jpg" alt="Rok Midi Floral">
+        <div class="pcard-badge new">Limited</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Rok Midi Floral</h4>
+        <div class="pcard-rating">★★★★☆ <span>(155)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 280.000</span>
+            <span class="price-disc">Rp 199.000</span>
+        </div>
+        <div class="pcard-sold">920 terjual</div>
+
+        <button class="pcard-cart"
+        onclick="tambahKeranjang('Rok Midi Floral', 199000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa"
+        onclick="klikWA('Rok Midi Floral', 'BTN-006')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 7 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/c9/45/77/c945771aad0cb1aa3dda960bc6641d0c.jpg" alt="Tunik Muslimah">
+        <div class="pcard-badge sale">-25%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Tunik Muslimah</h4>
+        <div class="pcard-rating">★★★★★ <span>(324)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 320.000</span>
+            <span class="price-disc">Rp 240.000</span>
+        </div>
+        <div class="pcard-sold">1.5rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Tunik Muslimah Premium', 240000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Tunik Muslimah Premium', 'BTN-007')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 8 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/cb/7c/06/cb7c06ff89297932dc46f30b37883c4a.jpg" alt="Jaket Denim Pria">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Jaket Denim Pria</h4>
+        <div class="pcard-rating">★★★★★ <span>(578)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 329.000</span>
+        </div>
+        <div class="pcard-sold">3.7rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Jaket Denim Pria', 329000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Jaket Denim Pria', 'BTN-008')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 9 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/f1/48/25/f14825b2e72ca03266ba7d2bcc7d11cb.jpg" alt="Jam Tangan Fashion">
+        <div class="pcard-badge new">Baru</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Jam Tangan Fashion</h4>
+        <div class="pcard-rating">★★★★☆ <span>(211)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 280.000</span>
+            <span class="price-disc">Rp 225.000</span>
+        </div>
+        <div class="pcard-sold">1.1rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Jam Tangan Fashion', 225000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Jam Tangan Fashion', 'BTN-009')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 10 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/b9/ef/1f/b9ef1fedcdd1342118825b7b9d032ce8.jpg" alt="Cardigan Knit Wanita">
+        <div class="pcard-badge best">Top Rated</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Cardigan Knit Wanita</h4>
+        <div class="pcard-rating">★★★★★ <span>(405)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 259.000</span>
+        </div>
+        <div class="pcard-sold">2.4rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Cardigan Knit Wanita', 259000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Cardigan Knit Wanita', 'BTN-010')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 11 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/01/44/15/01441507b8050da4ed3a36814ebb1ebb.jpg" alt="Kaos Oversize Pria">
+        <div class="pcard-badge sale">-15%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Kaos Oversize Pria</h4>
+        <div class="pcard-rating">★★★★☆ <span>(642)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 180.000</span>
+            <span class="price-disc">Rp 153.000</span>
+        </div>
+        <div class="pcard-sold">5.3rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Kaos Oversize Pria', 153000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Kaos Oversize Pria', 'BTN-011')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 12 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/e9/0f/d1/e90fd153c0fb12e341215a7253d9a72b.jpg" alt="Kacamata Fashion Premium">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Kacamata Fashion Premium</h4>
+        <div class="pcard-rating">★★★★★ <span>(298)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 175.000</span>
+        </div>
+        <div class="pcard-sold">1.9rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Kacamata Fashion Premium', 175000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Kacamata Fashion Premium', 'BTN-012')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 13 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/52/75/88/52758820ee80276849515cebac9b00c7.jpg" alt="Sweater Rajut">
+        <div class="pcard-badge sale">-20%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Sweater Rajut</h4>
+        <div class="pcard-rating">★★★★★ <span>(276)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 275.000</span>
+            <span class="price-disc">Rp 220.000</span>
+        </div>
+        <div class="pcard-sold">1.8rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Sweater Rajut Soft', 220000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Sweater Rajut Soft', 'BTN-013')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 14 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/80/28/ed/8028ed2343e42bddaac127294c0a05ca.jpg" alt="Kemeja Linen Wanita">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Kemeja Linen Wanita</h4>
+        <div class="pcard-rating">★★★★☆ <span>(318)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 189.000</span>
+        </div>
+        <div class="pcard-sold">2.2rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Kemeja Linen Wanita', 189000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Kemeja Linen Wanita', 'BTN-014')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 15 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/c6/1f/2d/c61f2d4fc4a8d7eb586d5099eb394b76.jpg" alt="Setelan Korean Style">
+        <div class="pcard-badge new">Baru</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Setelan Korean Style</h4>
+        <div class="pcard-rating">★★★★★ <span>(145)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 499.000</span>
+            <span class="price-disc">Rp 429.000</span>
+        </div>
+        <div class="pcard-sold">850 terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Setelan Korean Style', 429000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Setelan Korean Style', 'BTN-015')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 16 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/0a/c3/e8/0ac3e8bf6aef4e998f7f850ddb62a049.jpg" alt="Outer Premium Casual">
+        <div class="pcard-badge best">Top Rated</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Outer Premium Casual</h4>
+        <div class="pcard-rating">★★★★★ <span>(401)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 279.000</span>
+        </div>
+        <div class="pcard-sold">2.7rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Outer Premium Casual', 279000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Outer Premium Casual', 'BTN-016')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 17 -->
+<div class="pcard" data-kategori="wanita">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/4d/67/fe/4d67fe5ad99c50e69508dec95f828769.jpg" alt="Celana Kulot Modern">
+        <div class="pcard-badge sale">-15%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Celana Kulot Modern</h4>
+        <div class="pcard-rating">★★★★☆ <span>(234)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 245.000</span>
+            <span class="price-disc">Rp 209.000</span>
+        </div>
+        <div class="pcard-sold">1.4rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Celana Kulot Modern', 209000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Celana Kulot Modern', 'BTN-017')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+ 
+<!-- Produk 18 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/76/40/36/7640366194082529c62ea033dbd3cb0d.jpg" alt="Hoodie Streetwear">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Hoodie Streetwear</h4>
+        <div class="pcard-rating">★★★★★ <span>(842)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 289.000</span>
+        </div>
+        <div class="pcard-sold">5.2rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Hoodie Streetwear',289000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Hoodie Streetwear','BTN-013')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 19 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/3d/98/ab/3d98aba8c4675afb5caa410676f69513.jpg" alt="Polo Shirt Premium">
+        <div class="pcard-badge sale">-20%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Polo Shirt Premium</h4>
+        <div class="pcard-rating">★★★★☆ <span>(431)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 280.000</span>
+            <span class="price-disc">Rp 224.000</span>
+        </div>
+        <div class="pcard-sold">2.8rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Polo Shirt Premium',224000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Polo Shirt Premium','BTN-014')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 20 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/68/54/dd/6854ddb534727522c37679e1196d475e.jpg" alt="Jaket Bomber Premium">
+        <div class="pcard-badge best">Top Rated</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Jaket Bomber Premium</h4>
+        <div class="pcard-rating">★★★★★ <span>(675)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 389.000</span>
+        </div>
+        <div class="pcard-sold">4.1rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Jaket Bomber Premium',389000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Jaket Bomber Premium','BTN-015')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 21 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/6d/c9/07/6dc907c177c14fb3313b80d58b76bcd7.jpg" alt="Celana Cargo Tactical">
+        <div class="pcard-badge new">Baru</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Celana Cargo Tactical</h4>
+        <div class="pcard-rating">★★★★★ <span>(389)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 269.000</span>
+        </div>
+        <div class="pcard-sold">2.3rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Celana Cargo Tactical',269000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Celana Cargo Tactical','BTN-016')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 22 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/f9/3f/f1/f93ff1f435e947fe0485e336eb8281bc.jpg" alt="Kemeja Flanel Modern">
+        <div class="pcard-badge sale">-15%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Kemeja Flanel Modern</h4>
+        <div class="pcard-rating">★★★★☆ <span>(542)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 250.000</span>
+            <span class="price-disc">Rp 212.000</span>
+        </div>
+        <div class="pcard-sold">3.5rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Kemeja Flanel Modern',212000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Kemeja Flanel Modern','BTN-017')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 23 -->
+<div class="pcard" data-kategori="pria">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/a1/07/7a/a1077aa5f8dfc0ae5f50c7ed2c3ea1fb.jpg" alt="Sweater Basic Men">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Sweater Basic Men</h4>
+        <div class="pcard-rating">★★★★★ <span>(456)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 219.000</span>
+        </div>
+        <div class="pcard-sold">2.9rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Sweater Basic Men',219000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Sweater Basic Men','BTN-018')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 24 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/b6/d8/72/b6d872001613a1339a72948f0b9855c7.jpg" alt="Topi Baseball Casual">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Topi Baseball Casual</h4>
+        <div class="pcard-rating">★★★★☆ <span>(312)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 99.000</span>
+        </div>
+        <div class="pcard-sold">1.7rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Topi Baseball Casual',99000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Topi Baseball Casual','BTN-019')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 25 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/96/bb/9e/96bb9e99b892d1dff2708e48989c1459.jpg" alt="Tas Ransel Premium">
+        <div class="pcard-badge sale">-20%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Tas Ransel Premium</h4>
+        <div class="pcard-rating">★★★★★ <span>(528)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 430.000</span>
+            <span class="price-disc">Rp 344.000</span>
+        </div>
+        <div class="pcard-sold">2.8rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Tas Ransel Premium',344000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Tas Ransel Premium','BTN-020')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 26 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/07/00/d9/0700d98ce2be3040738f812f4ced16ea.jpg" alt="Dompet Kulit Eksklusif">
+        <div class="pcard-badge best">Top Rated</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Dompet Kulit Eksklusif</h4>
+        <div class="pcard-rating">★★★★★ <span>(441)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 159.000</span>
+        </div>
+        <div class="pcard-sold">2.3rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Dompet Kulit Eksklusif',159000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Dompet Kulit Eksklusif','BTN-021')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 27 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/05/6b/4d/056b4d88d8312a1ebc13a1f8e6d375a3.jpg" alt="Sabuk Kulit Pria">
+        <div class="pcard-badge new">Baru</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Sabuk Kulit Pria</h4>
+        <div class="pcard-rating">★★★★☆ <span>(203)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 119.000</span>
+        </div>
+        <div class="pcard-sold">1.2rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Sabuk Kulit Pria',119000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Sabuk Kulit Pria','BTN-022')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 28 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/c1/c7/c1/c1c7c116397a8d4029296b26fe161f85.jpg" alt="Kalung Fashion Wanita">
+        <div class="pcard-badge sale">-15%</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Kalung Fashion Wanita</h4>
+        <div class="pcard-rating">★★★★★ <span>(188)</span></div>
+        <div class="pcard-price">
+            <span class="price-ori">Rp 105.000</span>
+            <span class="price-disc">Rp 89.000</span>
+        </div>
+        <div class="pcard-sold">980 terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Kalung Fashion Wanita',89000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Kalung Fashion Wanita','BTN-023')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 29 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/736x/7f/07/f7/7f07f7e0aa68e1c0d51bbaadf027a396.jpg" alt="Gelang Stainless Premium">
+        <div class="pcard-badge best">Bestseller</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Gelang Stainless Premium</h4>
+        <div class="pcard-rating">★★★★★ <span>(321)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 79.000</span>
+        </div>
+        <div class="pcard-sold">1.9rb terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Gelang Stainless Premium',79000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Gelang Stainless Premium','BTN-024')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+<!-- Produk 30 -->
+<div class="pcard" data-kategori="aksesoris">
+    <div class="pcard-img">
+        <img src="https://i.pinimg.com/1200x/93/92/82/9392828ef818eb99599b8b97823ef812.jpg" alt="Anting Elegan Modern">
+        <div class="pcard-badge new">Limited</div>
+        <button class="pcard-wishlist" onclick="toggleWishlist(this)">♡</button>
+    </div>
+    <div class="pcard-info">
+        <p class="pcard-toko">LUXE Official</p>
+        <h4>Anting Elegan Modern</h4>
+        <div class="pcard-rating">★★★★☆ <span>(176)</span></div>
+        <div class="pcard-price">
+            <span class="price-disc">Rp 69.000</span>
+        </div>
+        <div class="pcard-sold">870 terjual</div>
+
+        <button class="pcard-cart" onclick="tambahKeranjang('Anting Elegan Modern',69000)">
+            <span>🛒</span> Tambah Keranjang
+        </button>
+
+        <button class="pcard-wa" onclick="klikWA('Anting Elegan Modern','BTN-025')">
+            <span>💬</span> Beli via WhatsApp
+        </button>
+    </div>
+</div>
+
+        </div>
+    </section>
+ 
+    <!-- KEUNGGULAN / TRUST BADGES -->
+    <section class="trust-section">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <span class="trust-icon">🚚</span>
+                <b>Gratis Ongkir</b>
+                <p>Min. belanja Rp 150rb</p>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🔒</span>
+                <b>Transaksi Aman</b>
+                <p>100% terpercaya</p>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">↩️</span>
+                <b>Retur Mudah</b>
+                <p>7 hari garansi</p>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">⚡</span>
+                <b>Respon Cepat</b>
+                <p>WA aktif 24 jam</p>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- RIWAYAT KLIK WA -->
+    <section class="log-section-lp">
+        <div class="log-header-lp">
+            <h4>📋 Riwayat Klik WA Kamu</h4>
+            <button class="log-clear" onclick="clearLogs()">Hapus</button>
+        </div>
+        <ul id="logList"></ul>
+    </section>
+ 
+    <!-- FOOTER -->
+    <footer class="lp-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">LUXE</div>
+                <p>Fashion premium untuk semua.</p>
+            </div>
+            <div class="footer-links">
+                <span>Tentang Kami</span>
+                <span>Kebijakan Privasi</span>
+                <span>Hubungi Kami</span>
+            </div>
+        </div>
+        <div class="footer-copy">Fashion Store &copy; 2026 — Tracking Klik WA Project</div>
+    </footer>
+ 
+</div>
+ <!-- MODAL KERANJANG -->
+<div id="modalKeranjang" class="hidden">
+
+    <div class="keranjang-box">
+
+        <h3>🛍 Keranjang Belanja</h3>
+
+        <div id="listKeranjang"></div>
+
+        <div class="total-keranjang">
+
+            <h4>Total Belanja</h4>
+
+            <div class="total-harga" id="totalKeranjang">
+                Rp 0
+            </div>
+
+        </div>
+
+        <div class="keranjang-btn">
+
+            <button
+                class="btn-checkout"
+                onclick="checkoutKeranjang()">
+                Checkout via WhatsApp
+            </button>
+
+            <button
+                class="btn-tutup"
+                onclick="tutupKeranjang()">
+                Tutup
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
